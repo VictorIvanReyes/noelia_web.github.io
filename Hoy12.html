@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hoy 12 🎂 — Noelia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="page-birthday">
+
+   
+
+  <nav class="navbar">
+    <div class="nav-brand">N O E L I A</div>
+    <button class="nav-toggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="Index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></a>
+      <a href="Hoy12.html" class="nav-item active"><span class="nav-icon">🎂</span><span class="nav-label">Hoy 12</span></a>
+      <a href="Mitodo.html" class="nav-item"><span class="nav-icon">🌌</span><span class="nav-label">Mi Todo</span></a>
+      <a href="Alwaysandforever.html" class="nav-item"><span class="nav-icon">🖤</span><span class="nav-label">Always & Forever</span></a>
+    </div>
+  </nav>
+
+  <!-- HERO BIRTHDAY -->
+  <section class="bday-hero">
+    <div class="confetti-container" id="confetti"></div>
+    <div class="bday-hero-bg">
+      <img src="img/noe7.jpeg" alt="TVD" onerror="this.style.display='none'" />
+      <div class="bday-overlay"></div>
+    </div>
+    <div class="bday-content">
+      <div class="bday-date-badge">12 · Mayo</div>
+      <h1 class="bday-title">
+        <span class="bday-feliz">¡Feliz</span>
+        <span class="bday-cumple">Cumpleaños</span>
+        <span class="bday-name">Noelia!</span>
+      </h1>
+      <p class="bday-sub">Hoy el mundo es tuyo. Como siempre lo ha sido.</p>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="letter-section">
+    <div class="letter-wrapper">
+      <div class="letter-decoration left">✦</div>
+      <div class="letter-card">
+        <h2 class="letter-title">Para ti, en tu día</h2>
+        <div class="letter-body">
+          <p>Noelia,</p>
+          <p>Cada dia que pasa eres más tú. Más brillante, más fuerte, más hermosa de lo que ya eres. Hoy 12 de Mayo, el universo te recuerda que existes, y eso lo hace mejor.</p>
+          <p>Eres como los personajes que amas: tienes oscuridad y luz, tienes misterio y amor, tienes todo lo que hace que la vida valga la pena ser vivida.</p>
+          <p>Ojalá hoy, y todos los días que siguen, estés rodeada de lo que más amas y de las personas que te ven como lo que eres: alguien absolutamente extraordinaria.</p>
+          <p class="letter-sign">Con todo mi cariño,<br/><em>El Victor  🖤</em></p>
+        </div>
+      </div>
+      <div class="letter-decoration right">✦</div>
+    </div>
+  </section>
+
+  <!-- FOTOS NOELIA + TVD -->
+  <section class="bday-gallery">
+    <h2 class="section-title">Momentos eternos</h2>
+    <div class="bday-grid">
+      <div class="bday-photo frame-rose">
+        <img src="img/noe1.jpeg" alt="Noelia" onerror="this.src=''" />
+        <p>Tú, siempre hermosa 🌹</p>
+      </div>
+      <div class="bday-photo frame-dark">
+        <img src="img/10.jpg" alt="TVD" onerror="this.src=''" />
+        <p>Tu serie favorita 🩸</p>
+      </div>
+      <div class="bday-photo frame-rose">
+        <img src="img/noe2.jpeg" alt="Noelia" onerror="this.src=''" />
+        <p>Mi mejor amiga 🖤</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN / AGE CELEBRATION -->
+  <section class="celebrate-section">
+    <div class="celebrate-inner">
+      <h2 class="celebrate-title">Hoy celebramos</h2>
+      <div class="celebrate-items">
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">🖤</span>
+          <p>Esa Hermosa Sonrrisa</p>
+        </div>
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">🌹</span>
+          <p>Tu corazón de oro</p>
+        </div>
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">🦇</span>
+          <p>Tu amor por TVD</p>
+        </div>
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">✨</span>
+          <p>Tu magia única</p>
+        </div>
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">🩸</span>
+          <p>Tu pasión por lo que amas</p>
+        </div>
+        <div class="celebrate-item">
+          <span class="celebrate-emoji">💫</span>
+          <p>Y tan solo tu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANDLE INTERACTIVE -->
+  <section class="candle-section">
+    <h2 class="section-title">Pide un deseo</h2>
+    <p class="section-sub">Haz clic en la vela y pide lo que más quieras ✨</p>
+    <div class="candle-wrap" id="candleWrap" onclick="blowCandle()">
+      <div class="cake-base">
+        <div class="cake-layer top"></div>
+        <div class="cake-layer bottom"></div>
+      </div>
+      <div class="candle" id="candle">
+        <div class="flame" id="flame">
+          <div class="flame-inner"></div>
+        </div>
+      </div>
+      <p class="candle-hint" id="candleHint">🎂 Haz clic para soplar</p>
+    </div>
+    <p class="wish-text" id="wishText"></p>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con 🖤 para Noelia · 12 de Mayo</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Confetti
+    function spawnConfetti() {
+      const c = document.getElementById('confetti');
+      const emojis = ['🖤','🌹','🦋','✨','💗','🩸','🌷'];
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDelay = Math.random() * 3 + 's';
+        el.style.fontSize = (Math.random() * 20 + 14) + 'px';
+        c.appendChild(el);
+      }
+    }
+    spawnConfetti();
+
+    // Candle
+    let blown = false;
+    function blowCandle() {
+      if (blown) return;
+      blown = true;
+      document.getElementById('flame').style.display = 'none';
+      document.getElementById('candleHint').style.display = 'none';
+      const wishes = [
+        "¡Que todos tus sueños se hagan realidad! 🌟",
+        "¡Que este año sea el mejor de tu vida! 🎉",
+        "¡Que el amor y la alegría te acompañen siempre! 🖤",
+        "¡Que encuentres tu propio Damon Salvatore! 😏🩸"
+      ];
+      document.getElementById('wishText').textContent = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById('wishText').style.opacity = '1';
+    }
+  </script>
+</body>
+</html>

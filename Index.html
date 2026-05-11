@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Noelia 🖤</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="page-index">
+
+
+  <!-- CURSOR TRAIL -->
+  <canvas id="trailCanvas"></canvas>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">N O E L I A</div>
+    <button class="nav-toggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="Index.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Inicio</span>
+      </a>
+      <a href="Hoy12.html" class="nav-item">
+        <span class="nav-icon">🎂</span>
+        <span class="nav-label">Hoy 12</span>
+      </a>
+      <a href="Mitodo.html" class="nav-item">
+        <span class="nav-icon">🌌</span>
+        <span class="nav-label">Mi Todo</span>
+      </a>
+      <a href="Alwaysandforever.html" class="nav-item">
+        <span class="nav-icon">🖤</span>
+        <span class="nav-label">Always & Forever</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="img/diarios.jpg" alt="TVD" class="hero-img" onerror="this.style.display='none'" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-pre">— Para la chica más importante en mi vida —</p>
+      <h1 class="hero-title">NOELIA</h1>
+      <p class="hero-sub">El 12 de Mayo el universo decidió traerte a este mundo<br/>y desde ese día, todo brilla diferente, por que tu eres mi mundo.</p>
+      <a href="Hoy12.html" class="hero-btn">Ver mi regalo →</a>
+    </div>
+    <div class="scroll-indicator">↓ desliza ↓</div>
+  </section>
+
+  <!-- FOTOS TVD -->
+  <section class="gallery-section">
+    <h2 class="section-title">Tu mundo eterno</h2>
+    <p class="section-sub">The Vampire Diaries — porque tú también eres eterna</p>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <img src="img/damon.jpg" alt="TVD" onerror="this.src=''" />
+        <div class="gallery-caption">Mystic Falls</div>
+      </div>
+      <div class="gallery-item">
+        <img src="img/noe13.jpeg" alt="Noelia" onerror="this.src=''" />
+        <div class="gallery-caption">Tú 🌹</div>
+      </div>
+      <div class="gallery-item">
+        <img src="img/noe3.jpeg" alt="TVD" onerror="this.src=''" />
+        <div class="gallery-caption">Miniyo</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="img/noe6.jpeg" alt="Noelia" onerror="this.src=''" />
+        <div class="gallery-caption">La más hermosa 🖤</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="quote-card">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">El cariño que siento por ti es eterno, como la oscuridad de la noche y la luz de las estrellas que jamás se apagan.</p>
+      <span class="quote-author">— Para Noelia, con todo mi cariño —</span>
+    </div>
+  </section>
+
+  <!-- NAVIGATION CARDS -->
+  <section class="nav-cards-section">
+    <h2 class="section-title">Explora tu mundo</h2>
+    <div class="nav-cards">
+      <a href="Hoy12.html" class="nav-card">
+        <div class="nav-card-img">
+          <img src="img/de.jpg" alt="TVD" onerror="this.src=''" />
+          <div class="nav-card-overlay">
+            <span>🎂</span>
+            <h3>Hoy 12</h3>
+            <p>Tu día especial</p>
+          </div>
+        </div>
+      </a>
+      <a href="Mitodo.html" class="nav-card">
+        <div class="nav-card-img">
+          <img src="img/noe10.jpeg" alt="Noelia" onerror="this.src=''" />
+          <div class="nav-card-overlay">
+            <span>🌌</span>
+            <h3>Mi Todo</h3>
+            <p>El universo que eres</p>
+          </div>
+        </div>
+      </a>
+      <a href="Alwaysandforever.html" class="nav-card">
+        <div class="nav-card-img">
+          <img src="img/rebe.jpg" alt="TVD" onerror="this.src=''" />
+          <div class="nav-card-overlay">
+            <span>🖤</span>
+            <h3>Always & Forever</h3>
+            <p>Siempre y para siempre</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con 🖤 para Noelia · 12 de Mayo</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

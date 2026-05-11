@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Todo 🌌 — Noelia</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="page-universe">
+
+  
+
+  <nav class="navbar">
+    <div class="nav-brand">N O E L I A</div>
+    <button class="nav-toggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a href="Index.html" class="nav-item"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></a>
+      <a href="Hoy12.html" class="nav-item"><span class="nav-icon">🎂</span><span class="nav-label">Hoy 12</span></a>
+      <a href="Mitodo.html" class="nav-item active"><span class="nav-icon">🌌</span><span class="nav-label">Mi Todo</span></a>
+      <a href="Alwaysandforever.html" class="nav-item"><span class="nav-icon">🖤</span><span class="nav-label">Always & Forever</span></a>
+    </div>
+  </nav>
+
+  <!-- UNIVERSE CANVAS -->
+  <div class="universe-hero">
+    <h1 class="universe-title">Mi Todo</h1>
+    <p class="universe-sub">Arrastra, explora, mueve el universo que eres tú</p>
+    <p class="universe-hint">🖱️ Mueve el mouse · 👆 Arrastra las palabras · ✨ Haz clic en las estrellas</p>
+  </div>
+
+  <div class="universe-container" id="universeContainer">
+    <canvas id="starCanvas"></canvas>
+    <!-- Floating words -->
+    <div class="uni-word" style="top:15%;left:10%" data-vx="0.3" data-vy="0.2">Eres mi todo</div>
+    <div class="uni-word" style="top:25%;left:60%" data-vx="-0.2" data-vy="0.4">Noelia</div>
+    <div class="uni-word big" style="top:40%;left:30%" data-vx="0.15" data-vy="-0.3">Always & Forever</div>
+    <div class="uni-word" style="top:55%;left:70%" data-vx="-0.4" data-vy="0.2">Mi mejor amiga</div>
+    <div class="uni-word small" style="top:70%;left:15%" data-vx="0.2" data-vy="0.35">TVD 🦇</div>
+    <div class="uni-word" style="top:20%;left:40%" data-vx="-0.3" data-vy="-0.2">Eternamente Hermosa</div>
+    <div class="uni-word big" style="top:60%;left:40%" data-vx="0.25" data-vy="0.3">Miniyo</div>
+    <div class="uni-word small" style="top:80%;left:55%" data-vx="-0.2" data-vy="-0.4">Mystic Falls</div>
+    <div class="uni-word" style="top:10%;left:75%" data-vx="0.4" data-vy="0.2">Damon Salvatore</div>
+    <div class="uni-word small" style="top:75%;left:80%" data-vx="-0.3" data-vy="0.1">The Originals</div>
+    <div class="uni-word" style="top:45%;left:5%" data-vx="0.35" data-vy="-0.25">Inmortal</div>
+    <div class="uni-word big" style="top:85%;left:25%" data-vx="0.1" data-vy="0.4">12 de Mayo 🌹</div>
+    <div class="uni-word small" style="top:35%;left:82%" data-vx="-0.25" data-vy="0.3">Salvatore</div>
+    <div class="uni-word" style="top:65%;left:2%" data-vx="0.4" data-vy="0.2">Brillas</div>
+    <div class="uni-word" style="top:5%;left:25%" data-vx="-0.15" data-vy="0.45">Para siempre</div>
+    <!-- Floating images -->
+    <div class="uni-photo" style="top:30%;left:55%">
+      <img src="img/noe11.jpeg" alt="Noelia" onerror="this.src=''" />
+    </div>
+    <div class="uni-photo" style="top:60%;left:20%">
+      <img src="img/noe9.jpeg" alt="TVD" onerror="this.src=''" />
+    </div>
+  </div>
+
+  <!-- MESSAGE SECTION -->
+  <section class="universe-msg-section">
+    <div class="universe-msg-card">
+      <img src="img/noe4.jpeg" alt="Noelia" class="umsg-photo" onerror="this.style.display='none'" />
+      <div class="umsg-text">
+        <h2>Eres mi universo entero</h2>
+        <p>Cada estrella en ese cielo tiene tu nombre. Cada palabra flotando en el cosmos te pertenece. Porque en mi vida, tú eres el centro de todo, la persona más importante mi mejor amiga.</p>
+        <p>Gracias por existir, Noelia. Gracias por ser quien eres.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Hecho con 🖤 para Noelia · 12 de Mayo</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Star canvas
+    const starCanvas = document.getElementById('starCanvas');
+    const sCtx = starCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarCanvas() {
+      const c = document.getElementById('universeContainer');
+      starCanvas.width = c.offsetWidth;
+      starCanvas.height = c.offsetHeight;
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 2.5 + 0.5,
+          alpha: Math.random(),
+          speed: Math.random() * 0.005 + 0.002,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawStars() {
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      stars.forEach(s => {
+        s.twinkle += s.speed;
+        const alpha = 0.4 + 0.6 * Math.abs(Math.sin(s.twinkle));
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+        sCtx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    resizeStarCanvas();
+    initStars();
+    drawStars();
+    window.addEventListener('resize', () => { resizeStarCanvas(); initStars(); });
+
+    // Floating words animation
+    const words = document.querySelectorAll('.uni-word');
+    const container = document.getElementById('universeContainer');
+    let wData = [];
+
+    words.forEach((w, i) => {
+      const rect = w.getBoundingClientRect();
+      const cRect = container.getBoundingClientRect();
+      wData.push({
+        el: w,
+        x: parseFloat(w.style.left) / 100 * container.offsetWidth,
+        y: parseFloat(w.style.top) / 100 * container.offsetHeight,
+        vx: parseFloat(w.dataset.vx || 0.2),
+        vy: parseFloat(w.dataset.vy || 0.2),
+        dragging: false,
+        offsetX: 0, offsetY: 0
+      });
+      w.style.position = 'absolute';
+      w.style.left = wData[i].x + 'px';
+      w.style.top = wData[i].y + 'px';
+
+      // Drag
+      w.addEventListener('mousedown', (e) => {
+        wData[i].dragging = true;
+        wData[i].offsetX = e.clientX - w.getBoundingClientRect().left;
+        wData[i].offsetY = e.clientY - w.getBoundingClientRect().top;
+        e.preventDefault();
+      });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      wData.forEach(d => {
+        if (d.dragging) {
+          const cRect = container.getBoundingClientRect();
+          d.x = e.clientX - cRect.left - d.offsetX;
+          d.y = e.clientY - cRect.top - d.offsetY;
+          d.el.style.left = d.x + 'px';
+          d.el.style.top = d.y + 'px';
+        }
+      });
+    });
+
+    document.addEventListener('mouseup', () => {
+      wData.forEach(d => d.dragging = false);
+    });
+
+    // Auto-float
+    function floatWords() {
+      wData.forEach(d => {
+        if (d.dragging) return;
+        d.x += d.vx;
+        d.y += d.vy;
+        const cw = container.offsetWidth;
+        const ch = container.offsetHeight;
+        const ew = d.el.offsetWidth;
+        const eh = d.el.offsetHeight;
+        if (d.x < 0 || d.x + ew > cw) d.vx *= -1;
+        if (d.y < 0 || d.y + eh > ch) d.vy *= -1;
+        d.el.style.left = d.x + 'px';
+        d.el.style.top = d.y + 'px';
+      });
+      requestAnimationFrame(floatWords);
+    }
+    floatWords();
+
+    // Click stars effect
+    container.addEventListener('click', (e) => {
+      if (e.target.classList.contains('uni-word') || e.target.closest('.uni-photo')) return;
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'star-spark';
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+        spark.style.setProperty('--angle', (Math.random() * 360) + 'deg');
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 700);
+      }
+    });
+  </script>
+</body>
+</html>
